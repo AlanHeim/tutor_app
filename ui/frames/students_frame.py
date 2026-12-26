@@ -92,24 +92,17 @@ class StudentsFrame(ctk.CTkFrame):
 
     def _quick_complete_lesson(self, student: Student, btn: ctk.CTkButton) -> None:
         """Мгновенно создает проведенный урок, блокирует кнопку на 1 сек и обновляет список."""
-        # 1. Сразу блокируем кнопку от двойного клика и меняем её вид
         btn.configure(
             state="disabled",
             text="✓ Записано!",
             fg_color="#16A085",
         )
 
-        # 2. Записываем урок и списываем оплату в БД
         now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
-        lesson = self.service.schedule_lesson(
-            student_id=student.id,
-            date_time=now_str,
-            topic="Быстрая отметка урока",
-        )
-        self.service.change_lesson_status(lesson.id, "done")
+        self.service.create_and_complete_lesson(student_id=student.id, date_time=now_str)
 
-        # 3. Через 1000 мс (1 секунду) перерисовываем список с актуальным балансом
         self.after(1000, self.refresh)
+
 
     def _create_student_row(self, row_idx: int, student: Student) -> None:
         card = ctk.CTkFrame(self.scroll_frame, corner_radius=10)

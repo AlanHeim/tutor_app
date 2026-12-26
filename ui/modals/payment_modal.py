@@ -104,7 +104,13 @@ class PaymentModal(ctk.CTkToplevel):
             self.error_label.configure(text="Введите корректную сумму больше 0")
             return
 
-        pay_date = self.date_entry.get().strip() or date.today().isoformat()
+        raw_date = self.date_entry.get().strip() or date.today().isoformat()
+        try:
+            pay_date = date.fromisoformat(raw_date).isoformat()
+        except ValueError:
+            self.error_label.configure(text="Неверная дата. Используйте формат ГГГГ-ММ-ДД")
+            return
+
         comment = self.comment_entry.get().strip() or None
 
         self.service.register_payment(

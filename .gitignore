@@ -27,3 +27,6 @@ test_tutor.db
 build/
 dist/
 *.spec
+
+# нейро
+.junie/

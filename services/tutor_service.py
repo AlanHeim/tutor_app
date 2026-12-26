@@ -53,6 +53,33 @@ class TutorService:
         )
         return self.lessons.create(lesson)
 
+    def create_and_complete_lesson(
+        self,
+        student_id: int,
+        date_time: str,
+        topic: str = "Быстрая отметка урока",
+    ) -> Lesson:
+        """Создаёт уже проведённый урок и списывает оплату в одной транзакции."""
+        student = self.students.get_by_id(student_id)
+        if not student:
+            raise ValueError(f"Ученик с id={student_id} не найден")
+
+        lesson = Lesson(
+            student_id=student_id,
+            date_time=date_time,
+            price=student.default_rate,
+            duration=student.default_duration,
+            status="done",
+            topic=topic,
+        )
+
+        with self.conn:
+            created = self.lessons.create(lesson)
+            self.students.adjust_balance(student_id, -student.default_rate)
+
+        return created
+
+
     def change_lesson_status(self, lesson_id: int, new_status: str) -> None:
         """
         Меняет статус урока и автоматически корректирует баланс ученика.

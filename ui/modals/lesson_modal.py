@@ -139,6 +139,15 @@ class LessonModal(ctk.CTkToplevel):
         if self.lesson.topic:
             self.topic_textbox.insert("1.0", self.lesson.topic)
 
+        # Если урок уже оплачен/проведён, блокируем смену ученика и цены, чтобы не сломать баланс
+        if self.lesson.status in ("done", "missed"):
+            self.student_menu.configure(state="disabled")
+            self.price_entry.configure(state="disabled")
+            self.error_label.configure(
+                text="Для изменения цены или ученика сначала отмените урок",
+                text_color="#F39C12",
+            )
+
     def _save(self) -> None:
         selected_student = self.student_map.get(self.student_menu.get())
         if not selected_student:
