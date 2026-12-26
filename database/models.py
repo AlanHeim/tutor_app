@@ -18,6 +18,16 @@ class Student:
         """Возвращает True, если у ученика отрицательный баланс (долг)."""
         return self.balance < 0
 
+    @property
+    def lessons_left_display(self) -> str:
+        """Возвращает красивую строку для интерфейса: '3 ур.' или '1.5 ур.'"""
+        if self.default_rate <= 0:
+            return "0 ур."
+        val = round(self.balance / self.default_rate, 1)
+        # Если после точки ноль (например, 3.0), превращаем в целое число (3)
+        formatted = int(val) if val.is_integer() else val
+        return f"{formatted} ур."
+
 
 @dataclass
 class Lesson:

@@ -1,5 +1,5 @@
-from database.repositories.student_repo import StudentRepository
-from database.repositories.lesson_repo import LessonRepository
-from database.repositories.payment_repo import PaymentRepository
+from .student_repo import StudentRepository
+from .lesson_repo import LessonRepository
+from .payment_repo import PaymentRepository
 
 __all__ = ["StudentRepository", "LessonRepository", "PaymentRepository"]

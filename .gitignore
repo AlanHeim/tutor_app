@@ -22,3 +22,8 @@ env/
 *.sqlite3
 main_test.py
 test_tutor.db
+
+# Сборка PyInstaller
+build/
+dist/
+*.spec
