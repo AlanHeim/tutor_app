@@ -176,9 +176,10 @@ class LessonModal(ctk.CTkToplevel):
         topic = self.topic_textbox.get("1.0", "end").strip() or None
 
         if self.lesson:
-            self.lesson.student_id = selected_student.id
+            if self.lesson.status not in ("done", "missed"):
+                self.lesson.student_id = selected_student.id
+                self.lesson.price = price
             self.lesson.date_time = formatted_dt
-            self.lesson.price = price
             self.lesson.duration = duration
             self.lesson.topic = topic
             self.lesson_repo.update(self.lesson)

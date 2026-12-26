@@ -258,28 +258,33 @@ class DashboardFrame(ctk.CTkFrame):
             return
         for idx, st in enumerate(attention):
             row = ctk.CTkFrame(self.debtors_scroll, corner_radius=8)
-        row.grid(row=idx, column=0, sticky="ew", pady=4, padx=4)
-        row.grid_columnconfigure(0, weight=1)
-        info = ctk.CTkFrame(row, fg_color="transparent")
-        info.grid(row=0, column=0, sticky="w", padx=12, pady=8)
-        ctk.CTkLabel(info, text=st.name, font=ctk.CTkFont(size=13, weight="bold")).pack(anchor="w")
-        is_debt = st.balance < 0
-        bal_str = f"Долг: {abs(st.balance):g} ₽ ({st.lessons_left_display})" if is_debt else f"Остаток: {st.balance:g} ₽"
-        ctk.CTkLabel(
-            info,
-            text=bal_str,
-            font=ctk.CTkFont(size=12, weight="bold"),
-            text_color="#E74C3C" if is_debt else "#F39C12",
-        ).pack(anchor="w")
-        ctk.CTkButton(
-            row,
-            text="+ ₽",
-            width=46,
-            height=28,
-            fg_color="#27AE60",
-            hover_color="#219653",
-            command=lambda s=st: self._open_payment(s),
-        ).grid(row=0, column=1, padx=10)
+            row.grid(row=idx, column=0, sticky="ew", pady=4, padx=4)
+            row.grid_columnconfigure(0, weight=1)
+
+            info = ctk.CTkFrame(row, fg_color="transparent")
+            info.grid(row=0, column=0, sticky="w", padx=12, pady=8)
+
+            ctk.CTkLabel(info, text=st.name, font=ctk.CTkFont(size=13, weight="bold")).pack(anchor="w")
+
+            is_debt = st.balance < 0
+            bal_str = f"Долг: {abs(st.balance):g} ₽ ({st.lessons_left_display})" if is_debt else f"Остаток: {st.balance:g} ₽"
+            ctk.CTkLabel(
+                info,
+                text=bal_str,
+                font=ctk.CTkFont(size=12, weight="bold"),
+                text_color="#E74C3C" if is_debt else "#F39C12",
+            ).pack(anchor="w")
+
+            ctk.CTkButton(
+                row,
+                text="+ ₽",
+                width=46,
+                height=28,
+                fg_color="#27AE60",
+                hover_color="#219653",
+                command=lambda s=st: self._open_payment(s),
+            ).grid(row=0, column=1, padx=10)
+
 
     def _change_status(self, lesson_id: int, status: str) -> None:
 

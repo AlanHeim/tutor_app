@@ -51,7 +51,8 @@ class TutorService:
             status="planned",
             topic=topic,
         )
-        return self.lessons.create(lesson)
+        with self.conn:
+            return self.lessons.create(lesson)
 
     def create_and_complete_lesson(
         self,

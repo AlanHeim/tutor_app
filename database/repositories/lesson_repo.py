@@ -37,7 +37,7 @@ class LessonRepository:
                 lesson.topic,
             ),
         )
-        self.conn.commit()
+
         lesson.id = cursor.lastrowid
         return lesson
 
